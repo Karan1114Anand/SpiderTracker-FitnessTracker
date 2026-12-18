@@ -1,4 +1,27 @@
-# Spider-Tracker
+<p align="center">
+  <img src="docs/branding/logo.png" alt="Spider-Tracker logo" width="128">
+</p>
+
+<h1 align="center">Spider-Tracker</h1>
+
+<p align="center">An offline Android fitness tracker that scores each day with points instead of calorie counts.</p>
+
+<p align="center">
+  <a href="https://github.com/Karan1114Anand/SpiderTracker-FitnessTracker/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/Karan1114Anand/SpiderTracker-FitnessTracker"></a>
+  <img alt="License" src="https://img.shields.io/github/license/Karan1114Anand/SpiderTracker-FitnessTracker">
+  <img alt="Platform" src="https://img.shields.io/badge/platform-Android-3DDC84">
+  <img alt="Min Android" src="https://img.shields.io/badge/Android-7.0%2B-blue">
+  <img alt="Flutter" src="https://img.shields.io/badge/Flutter-3.35-02569B">
+</p>
+
+<p align="center">
+  <a href="https://github.com/Karan1114Anand/SpiderTracker-FitnessTracker/releases/latest/download/Spider-Tracker-v1.7.0.apk"><b>Download the APK (v1.7.0)</b></a>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/ui-mockup.png" alt="UI mockup of the Home, Progress and Setup screens" width="760"><br>
+  <sub>Illustrative mockups drawn with the app's theme and copy, not device screenshots.</sub>
+</p>
 
 Spider-Tracker is an Android app for tracking workouts, meals, water, sleep, runs
 and weight. It stores everything on the phone and scores each day with points, so
@@ -11,10 +34,7 @@ hand and skip the assistant.
 
 ## Download
 
-Latest release: [Spider-Tracker.apk](https://github.com/Karan1114Anand/SpiderTracker-FitnessTracker/releases/latest/download/Spider-Tracker.apk)
-([checksum](https://github.com/Karan1114Anand/SpiderTracker-FitnessTracker/releases/latest/download/Spider-Tracker.apk.sha256),
-[all releases](https://github.com/Karan1114Anand/SpiderTracker-FitnessTracker/releases))
-
+Get the latest APK from the [releases page](https://github.com/Karan1114Anand/SpiderTracker-FitnessTracker/releases/latest).
 The app needs Android 7.0 (API 24) or later.
 
 ### Installing
@@ -26,11 +46,19 @@ The app needs Android 7.0 (API 24) or later.
    Play Store.
 3. Open Spider-Tracker and enter your details.
 
-To check the download, compare its SHA-256 hash with the published checksum:
+The SHA-256 of the APK is listed in the release notes. To check your download:
 
 ```bash
-sha256sum -c Spider-Tracker.apk.sha256
+sha256sum Spider-Tracker-v1.7.0.apk
 ```
+
+## Features
+
+- Workout, meal, water, sleep, run and weight logging
+- A daily score of up to 112 points, with levels and 20 badges
+- Plans written by any AI assistant from a prompt the app generates, or built by hand
+- Progress charts for weight and diet score, and a 12 week consistency grid
+- No account, no analytics, no internet permission
 
 ## Using it
 
@@ -99,6 +127,28 @@ flutter build apk --release
 The APK is written to `build/app/outputs/flutter-apk/app-release.apk`.
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) describes the code layout and
 [docs/RELEASING.md](docs/RELEASING.md) covers signing and publishing a release.
+
+## Tech stack
+
+Flutter 3.35 and Dart, SQLite through `sqflite`, charts with `fl_chart`, and IBM Plex
+fonts bundled in the app.
+
+## Project structure
+
+```
+lib/models/      points, levels, badges and plan models
+lib/services/    database, repository, plan prompt, sound effects
+lib/screens/     one file per screen
+lib/widgets/     web radar, ring and shared panels
+lib/theme/       colours, Material theme and app copy
+test/            unit and widget tests
+docs/            architecture notes, release steps and branding
+```
+
+## Security
+
+See [SECURITY.md](SECURITY.md) for how to report a problem. Release APKs are signed
+with a key that is kept outside this repository.
 
 ## Contributing
 
